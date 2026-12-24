@@ -1,7 +1,9 @@
-# Working in Rust Lab
+# Rust Lab
 
-Read README.md and TASKS.md. Use the requested task ID and a dedicated branch, such as research/R001. Check existing work before editing. Keep changes scoped to the task.
+Maintain the cloud development baseline and its smoke tests. Read README.md first. Work on the current request in a dedicated branch. Check existing changes before editing. Historical reports and archived branches do not constitute an active queue.
 
-This repository is public. Use public sources and synthetic fixtures. Keep credentials, private data, machine-specific paths and raw local logs out of commits. Run system tools against isolated fixtures without changing host databases.
+Use temporary directories for experiments. Keep products in independent repositories and upstream work in forks. Avoid adding product crates to this workspace.
 
-Record sources and distinguish observations from hypotheses. Run ./scripts/check.sh for code changes. Include exact reproduction commands, results, limitations and the next step in the task handoff. If blocked, record the missing dependency or evidence. Do not claim unrun checks passed.
+This repository is public. Use synthetic fixtures. Keep credentials, private data, host-specific paths and local logs out of commits. Do not modify host databases.
+
+Run ./scripts/check.sh for changes and validate affected scripts. Report commands, results and remaining limitations. Distinguish local checks, fresh hosted builds and actual agent tool calls.

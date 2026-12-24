@@ -188,7 +188,7 @@ link_on_path() {
 
 ensure_rust_anything() {
   if ! need_cmd npm; then
-    die "npm is missing. Install Node.js 18+ and npm, then rerun ./scripts/setup-env.sh (preferred: npm install -g rust-anything)"
+    die "npm is missing. Install Node.js 18+ and npm, then rerun ./scripts/setup-env.sh (preferred: npm install -g rust-anything@6.4.0)"
   fi
   if ! need_cmd node; then
     die "node is missing. rust-anything requires Node.js >= 18"
@@ -203,12 +203,12 @@ ensure_rust_anything() {
   if native_rust_anything_bin >/dev/null || need_cmd rust-anything; then
     log "rust-anything: already installed"
   else
-    log "rust-anything: installing with npm install -g rust-anything"
+    log "rust-anything: installing with npm install -g rust-anything@6.4.0"
     if npm_global_writable; then
-      npm install -g rust-anything
+      npm install -g rust-anything@6.4.0
     else
       log "rust-anything: npm global prefix is not writable; installing with root/sudo"
-      as_root env "PATH=$PATH" npm install -g rust-anything
+      as_root env "PATH=$PATH" npm install -g rust-anything@6.4.0
     fi
   fi
 
@@ -225,15 +225,10 @@ ensure_rust_anything() {
   hash -r
   export PATH="/usr/local/bin:$PATH"
   need_cmd rust-anything || die "rust-anything is installed at $bin but is not callable on PATH"
-  rust-anything --version
-}
-
-ensure_cursor_agent() {
-  # doctor checks $HOME/.cursor, not the project .cursor/ tree.
-  # setup --agent cursor keeps other Cursor settings and is safe to rerun.
-  need_cmd rust-anything || die "rust-anything is required before Cursor agent setup"
-  log "rust-anything: registering Cursor MCP server and skill"
-  rust-anything setup --agent cursor
+  local version
+  version="$(rust-anything --version)"
+  log "$version"
+  [[ "$version" =~ (^|[[:space:]])v?6[.]4[.]0$ ]] || die "Expected rust-anything 6.4.0. Check the active npm prefix and PATH."
 }
 
 print_summary() {
@@ -257,5 +252,4 @@ print_summary() {
 install_system_packages
 ensure_rust_toolchain
 ensure_rust_anything
-ensure_cursor_agent
 print_summary

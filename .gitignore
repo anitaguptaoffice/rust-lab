@@ -2,4 +2,4 @@ target/
 .local/
 .env
 .env.*
-benchmarks/raw/
+__pycache__/
