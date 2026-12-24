@@ -1,4 +1,4 @@
 {
-  "name": "rust-lab",
-  "install": "bash -e -c 'export PATH=\"$HOME/.cargo/bin:$PATH\"; ./scripts/setup-env.sh; cargo fetch --locked; cargo build --locked --workspace'"
+  "name": "rust-starter",
+  "install": "./scripts/setup-env.sh"
 }

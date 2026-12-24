@@ -1,9 +1,8 @@
-# Rust Lab
+# Working on this Rust project
 
-Maintain the cloud development baseline and its smoke tests. Read README.md first. Work on the current request in a dedicated branch. Check existing changes before editing. Historical reports and archived branches do not constitute an active queue.
-
-Use temporary directories for experiments. Keep products in independent repositories and upstream work in forks. Avoid adding product crates to this workspace.
-
-This repository is public. Use synthetic fixtures. Keep credentials, private data, host-specific paths and local logs out of commits. Do not modify host databases.
-
-Run ./scripts/check.sh for changes and validate affected scripts. Report commands, results and remaining limitations. Distinguish local checks, fresh hosted builds and actual agent tool calls.
+- Read README.md and check the Git remotes, branch and local changes before editing. Keep the work scoped to the request.
+- In a new copy whose package is still named `rust-starter`, follow the initialization instructions once with the intended package name. Leave the source template itself uninitialized.
+- Use the pinned toolchain. Keep Cargo.lock current and prefer small changes with regression tests.
+- Run `./scripts/check.sh` and `cargo build --release --locked` before delivery. Report results and any unverified platform or cloud behavior.
+- Use temporary directories for experiments. Keep credentials, private data, local paths and raw logs out of commits.
+- Follow the repository owner's instructions for publishing, pushing branches and merging changes.

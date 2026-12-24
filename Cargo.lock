@@ -3,5 +3,5 @@
 version = 4
 
 [[package]]
-name = "lab-time"
+name = "rust-starter"
 version = "0.1.0"

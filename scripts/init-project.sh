@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+# Run once in a generated repository, before editing template files.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+if [[ $# != 1 || ! "$1" =~ ^[a-z][a-z0-9_-]*$ || "$1" == rust-starter ]]; then
+  echo "Usage: ./scripts/init-project.sh <lowercase-package-name> (rust-starter is reserved)" >&2
+  exit 2
+fi
+
+python3 - "$1" <<'PY'
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+
+name = sys.argv[1]
+old = "rust-starter"
+manifest = Path("Cargo.toml")
+lock = Path("Cargo.lock")
+config = Path(".cursor/environment.json")
+readme = Path("README.md")
+files = [manifest, lock, config, readme]
+if any(p.is_symlink() for p in files):
+    sys.exit("Expected regular template files")
+original = {p: p.read_text() for p in files}
+if f'name = "{name}"' in original[manifest].splitlines():
+    print(f"{name} already initialized")
+    sys.exit()
+marker = "<!-- project-readme -->\n"
+if any(original[p].count(f'"{old}"') != 1 for p in (manifest, lock, config)):
+    sys.exit("Expected a fresh template. No files changed.")
+if marker not in original[readme] or not original[readme].startswith("# Rust CLI template\n"):
+    sys.exit("README.md has changed. No files changed.")
+updated = {p: original[p].replace(f'"{old}"', f'"{name}"') for p in files}
+updated[readme] = f"# {name}\n\n" + original[readme].split(marker, 1)[1]
+assert json.loads(updated[config])["name"] == name
+# Validate with Cargo before updating the checkout. Keep the lockfile intact.
+with tempfile.TemporaryDirectory() as tmp:
+    root = Path(tmp) / "probe"
+    result = subprocess.run(["cargo", "new", "--quiet", "--offline", "--vcs", "none",
+                    "--bin", "--name", name, str(root)])
+    if result.returncode:
+        sys.exit(result.returncode)
+    for p in (manifest, lock):
+        (root / p).write_text(updated[p])
+    subprocess.run(["cargo", "metadata", "--locked", "--offline", "--format-version", "1",
+                    "--manifest-path", str(root / manifest)], stdout=subprocess.DEVNULL, check=True)
+for p in files:
+    p.write_text(updated[p])
+print(f"Initialized {name}")
+PY

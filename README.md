@@ -1,24 +1,44 @@
-# Rust Lab
+# Rust CLI template
 
-A Rust development baseline for Cursor Cloud Agents on Ubuntu. This workspace uses a small [timing CLI](tools/lab-time/README.md) to exercise the toolchain. Keep standalone products in their own repositories and use forks for upstream contributions.
+Use [this GitHub template](https://github.com/anitaguptaoffice/rust-lab/generate) to create a separate repository for each Rust CLI. The starter compiles before initialization. It does not require a lab workspace, shared snapshot or GitHub Actions.
 
-## Verify a checkout
+## Create a project
 
-With the [pinned Rust toolchain](rust-toolchain.toml), rustfmt and Clippy installed, run:
+Choose **Use this template** or run the following with GitHub CLI. Replace `my-tool` with the project name. The example creates a private repository.
+
+```sh
+gh repo create my-tool --template anitaguptaoffice/rust-lab --private --clone
+cd my-tool
+./scripts/init-project.sh my-tool
+./scripts/check.sh
+git add Cargo.toml Cargo.lock .cursor/environment.json README.md
+git commit -m "Initialize my-tool"
+git push
+```
+
+Run initialization in the new repository before editing its files. It names the crate and cloud configuration and removes these template instructions. Use a lowercase name beginning with a letter, with digits, underscores and hyphens allowed. Repeating the same name leaves files alone. Requires Bash, Python 3 and Cargo.
+
+<!-- project-readme -->
+## Development
+
+Use the [pinned toolchain](rust-toolchain.toml) with rustfmt and Clippy. From the repository root:
 
 ```sh
 ./scripts/check.sh
-cargo run --release --locked -p lab-time -- rustc --version
+cargo build --release --locked
+cargo run --locked
 ```
 
-The checks cover formatting, Clippy and workspace tests. The second command runs the compiler version query five times.
+The check script runs formatting checks, Clippy and tests. Commit Cargo.lock with dependency changes. Publishing is disabled by default.
 
-## Cloud setup
+## Cursor Cloud Agents
 
-[Environment configuration](.cursor/environment.json) runs from the repository root. On a fresh Ubuntu or Debian development VM, run `./scripts/setup-env.sh` to install build and measurement tools. It may use passwordless sudo, rustup and global npm installation. Node.js 18+ and npm are required for the lab's Rust migration tooling. Skip setup on workstations that already have the required Rust components.
+Create a Personal Ubuntu environment for this repository after the initialization commit reaches its default branch. Select this repository's [environment file](.cursor/environment.json) as the configuration source. The install command runs [setup-env.sh](scripts/setup-env.sh) from the repository root. Verify a fresh agent with the commands above. Configure project secrets in the dashboard only when needed.
 
-The [rust-anything workflow](.cursor/skills/rust-anything/SKILL.md) comes from [v6.4.0](https://github.com/erkamyaman/rust-anything/tree/v6.4.0/skills/rust-anything) under the [upstream MIT license](.cursor/skills/rust-anything/LICENSE). The bootstrap leaves user-level Cursor settings alone. The [project MCP configuration](.cursor/mcp.json) is for clients that read it. Verify hosted MCP availability with an actual tool call. CLI diagnostics alone cannot establish that the agent loaded it.
+Setup targets disposable Ubuntu or Debian development machines with root or passwordless sudo. It installs system tools, uses rustup and builds locked dependencies. Local machines with the required Rust components can skip setup.
 
-## Start a project
+## Optional migration tooling
 
-Create a separate Git repository with its own Cargo manifest, lockfile, checks and cloud environment. Reuse the toolchain and checks where they fit. Keep lab fixtures, the lab lockfile and [archived investigations](docs/history.md) here. Verify a fresh checkout before relying on the new environment.
+With Node.js 18+ and npm available, setup installs rust-anything 6.4.0 if missing. Set `RUST_ANYTHING=0` to skip or `RUST_ANYTHING=1` to require it. If installed under the user prefix, include `$HOME/.local/bin` in PATH. Check with `rust-anything --version`.
+
+The [workflow](.cursor/skills/rust-anything/SKILL.md) is from [v6.4.0](https://github.com/erkamyaman/rust-anything/tree/v6.4.0/skills/rust-anything) under the [upstream MIT license](.cursor/skills/rust-anything/LICENSE). The [project MCP entry](.cursor/mcp.json) is for compatible clients. Hosted MCP availability requires an actual agent tool call. Use the CLI when needed.

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Idempotent Ubuntu/Debian bootstrap for Rust Lab Cloud Agents and local machines.
+# Idempotent Ubuntu/Debian bootstrap for Rust cloud development.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -115,141 +115,35 @@ ensure_rust_toolchain() {
   cargo --version
 }
 
-npm_global_root() {
-  npm root -g 2>/dev/null || true
-}
-
-native_rust_anything_bin() {
-  local root key candidate
-  root="$(npm_global_root)"
-  case "$(uname -m)" in
-    x86_64) key="linux-x64" ;;
-    aarch64|arm64) key="linux-arm64" ;;
-    *) key="" ;;
-  esac
-  for candidate in \
-    ${root:+"$root/rust-anything/binaries/$key/rust-anything"} \
-    ${key:+"/usr/lib/node_modules/rust-anything/binaries/$key/rust-anything"} \
-    ${key:+"/lib/node_modules/rust-anything/binaries/$key/rust-anything"}
-  do
-    if [[ -n "$candidate" && -x "$candidate" ]]; then
-      printf '%s\n' "$candidate"
-      return 0
-    fi
-  done
-  return 1
-}
-
-npm_global_bin() {
-  local prefix candidate native
-  if native="$(native_rust_anything_bin)"; then
-    printf '%s\n' "$native"
-    return 0
-  fi
-  prefix="$(npm prefix -g 2>/dev/null || true)"
-  for candidate in \
-    ${prefix:+"$prefix/bin/rust-anything"} \
-    /usr/local/bin/rust-anything \
-    /usr/bin/rust-anything \
-    /bin/rust-anything
-  do
-    if [[ -n "$candidate" && -e "$candidate" ]]; then
-      printf '%s\n' "$candidate"
-      return 0
-    fi
-  done
-  return 1
-}
-
-npm_global_writable() {
-  local root parent
-  root="$(npm_global_root)"
-  [[ -n "$root" ]] || return 1
-  if [[ -d "$root" ]]; then
-    [[ -w "$root" ]]
-    return
-  fi
-  parent="$(dirname "$root")"
-  [[ -d "$parent" && -w "$parent" ]]
-}
-
-link_on_path() {
-  local src="$1"
-  local dest="/usr/local/bin/rust-anything"
-  if [[ -e "$dest" && "$(readlink -f "$dest")" == "$(readlink -f "$src")" ]]; then
-    return 0
-  fi
-  if [[ -w /usr/local/bin ]]; then
-    ln -sfn "$src" "$dest"
-  else
-    as_root ln -sfn "$src" "$dest"
-  fi
-}
-
+# Migration tools are optional for projects that only need Cargo.
 ensure_rust_anything() {
-  if ! need_cmd npm; then
-    die "npm is missing. Install Node.js 18+ and npm, then rerun ./scripts/setup-env.sh (preferred: npm install -g rust-anything@6.4.0)"
-  fi
-  if ! need_cmd node; then
-    die "node is missing. rust-anything requires Node.js >= 18"
-  fi
-
-  local node_major
-  node_major="$(node -p "process.versions.node.split('.')[0]")"
-  if [[ "$node_major" -lt 18 ]]; then
-    die "rust-anything requires Node.js >= 18; found $(node --version). Upgrade Node.js, then rerun"
-  fi
-
-  if native_rust_anything_bin >/dev/null || need_cmd rust-anything; then
-    log "rust-anything: already installed"
-  else
-    log "rust-anything: installing with npm install -g rust-anything@6.4.0"
-    if npm_global_writable; then
-      npm install -g rust-anything@6.4.0
+  local version
+  if ! need_cmd rust-anything; then
+    if ! need_cmd node || ! need_cmd npm || ! node -e 'process.exit(Number(process.versions.node.split(".")[0]) < 18 ? 1 : 0)'; then
+      warn "Skipping rust-anything (requires Node.js 18+ and npm)"
+      return
+    fi
+    local prefix
+    prefix="$(npm prefix -g)"
+    if [[ -w "$prefix" && -w "$prefix/lib/node_modules" ]]; then
+      npm install --global rust-anything@6.4.0
     else
-      log "rust-anything: npm global prefix is not writable; installing with root/sudo"
-      as_root env "PATH=$PATH" npm install -g rust-anything@6.4.0
+      npm install --global --prefix "$HOME/.local" rust-anything@6.4.0
     fi
   fi
-
-  local bin=""
-  if bin="$(npm_global_bin)"; then
-    :
-  elif need_cmd rust-anything; then
-    bin="$(command -v rust-anything)"
-  else
-    die "rust-anything installed but the binary was not found; check npm prefix -g and PATH"
-  fi
-
-  link_on_path "$bin"
-  hash -r
-  export PATH="/usr/local/bin:$PATH"
-  need_cmd rust-anything || die "rust-anything is installed at $bin but is not callable on PATH"
-  local version
   version="$(rust-anything --version)"
   log "$version"
-  [[ "$version" =~ (^|[[:space:]])v?6[.]4[.]0$ ]] || die "Expected rust-anything 6.4.0. Check the active npm prefix and PATH."
+  [[ "$version" =~ (^|[[:space:]])v?6[.]4[.]0$ ]] || die "Expected rust-anything 6.4.0. Check PATH."
 }
 
-print_summary() {
-  log ""
-  log "=== tool versions ==="
-  local tool
-  for tool in rustc cargo rustup rustfmt clippy-driver node npm python3 rust-anything hyperfine strace bwrap; do
-    if need_cmd "$tool"; then
-      printf '%-16s %s\n' "$tool" "$("$tool" --version 2>/dev/null | head -n 1)"
-    else
-      printf '%-16s %s\n' "$tool" "MISSING"
-    fi
-  done
-  if [[ -x /usr/bin/time ]]; then
-    printf '%-16s %s\n' "/usr/bin/time" "$(/usr/bin/time --version 2>/dev/null | head -n 1)"
-  else
-    printf '%-16s %s\n' "/usr/bin/time" "MISSING"
-  fi
-}
-
+export PATH="$HOME/.local/bin:$PATH"
 install_system_packages
 ensure_rust_toolchain
-ensure_rust_anything
-print_summary
+case "${RUST_ANYTHING:-auto}" in
+  auto) ensure_rust_anything ;;
+  0) ;;
+  1) ensure_rust_anything; need_cmd rust-anything || die "rust-anything is required" ;;
+  *) die "RUST_ANYTHING must be auto, 0 or 1" ;;
+esac
+cargo fetch --locked
+cargo build --locked --workspace
