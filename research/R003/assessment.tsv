@@ -1,0 +1,30 @@
+bats-core	4445	Test	Bash test fan-out without GNU Parallel. Compare a tiny adapter to an upstream flag alias before writing a runner.	https://github.com/bats-core/bats-core/pull/1318
+kubeconform	4434	Upstream	Validate local schema cache behavior across concurrent CI jobs. An atomic writer patch may solve the whole problem.	https://github.com/yannh/kubeconform/issues/380
+xclogparser	4542	Test	Extract a build timeline on Linux. Require shareable logs from multiple Xcode versions before starting.	https://github.com/MobileNativeFoundation/XCLogParser/issues/261
+xcbeautify	5243	Compare	Check streamed diagnostics against xclog and xcsift before considering a formatter.	https://github.com/xbase-lab/xclog
+xcresultparser	4332	Compare	Compare nested JUnit cases against xcresult-json. Check for an Apple toolchain dependency.	https://github.com/a7ex/xcresultparser/issues/77
+xctesthtmlreport	4332	Compare	A repeated failing test is a useful fixture. Reuse the xcresultparser experiment.	https://github.com/XCTestHTMLReport/XCTestHTMLReport/issues/592
+helmfile	4332	Hold	Limit evaluation to offline rendering. Helm and Go templates make full compatibility costly.	https://docs.rs/helm-rs/
+gomplate	3433	Hold	Compare a local YAML datasource and nested Go templates. No demonstrated performance problem yet.	https://github.com/hairyhenderson/gomplate
+sourcekitten	3421	Hold	Measure source metadata export first. A native tool may still depend on the Swift toolchain.	https://github.com/jpsim/SourceKitten
+kustomize	4232	Compare	Compare overlay builds with kustomizer. Transformer semantics dominate implementation effort.	https://github.com/andyyu2004/kustomizer
+swiftlint	5321	Hold	Check one rule on large projects. Output formatters do not implement lint rules.	https://github.com/sharat/swizzy-rs
+swiftformat	5331	Hold	Require identical behavior on real Swift code. A syntax change can alter semantics.	https://github.com/nicklockwood/SwiftFormat/issues/3049
+terraform-docs	3223	Compare	Test README insertion against tfdoc. A plugin may suffice.	https://github.com/dtennander/tfdoc
+xmlstarlet	3223	Compare	Check namespace-aware edits against oxml before adding a CLI.	https://crates.io/crates/oxml-cli
+ansible-lint	4232	Upstream	Measure directory expansion separately. Fixing a quadratic traversal may suffice.	https://github.com/ansible/ansible-lint/issues/5312
+docker-compose	5211	Hold	Test configuration normalization only. Full service orchestration is too broad.	https://crates.io/crates/docker_compose
+cocoapods	3211	Hold	Isolate dependency graph rendering from the Ruby resolver.	https://github.com/Binlogo/pod-tree
+gradle	5211	Hold	Compare build startup with a warm daemon. JVM plugins constrain replacement.	https://github.com/gradle/gradle
+meson	4221	Hold	Measure incremental configure time before considering interpreter work.	https://mesonbuild.com/
+openapi-generator	3232	Compare	Compare a single generated Rust client with Progenitor.	https://github.com/oxidecomputer/progenitor
+shfmt	4222	Compare	Check shell round trips against existing wrappers and the upstream printer.	https://github.com/mvdan/sh/issues/1508
+clang-format	5211	Hold	Measure batching existing binaries before replacing a language frontend.	https://github.com/lmapii/run-clang-format
+watchman	4222	Compare	Compare a persistent subscription with watchexec on large source trees.	https://github.com/watchexec/watchexec
+podman-compose	4222	Compare	Compare offline compose conversion with Podlet before touching runtime features.	https://github.com/containers/podlet
+gettext	3332	Hold	Test one msgfmt validation mode. Bindings alone give no evidence of compatibility.	https://www.gnu.org/software/gettext/
+lcov	3232	Hold	Differential HTML reports remain unmeasured. No new benchmark queued.	https://github.com/mozilla/grcov
+swift-format	4321	Hold	The official Swift syntax dependency raises the compatibility cost.	https://github.com/swiftlang/swift-format
+libtool	3221	Compare	Check whether libtool-rs covers a single link operation. Platform edge cases matter.	https://github.com/kanru/libtool-rs
+moreutils	3233	Compare	Check individual utilities before treating the suite as a single gap.	https://crates.io/crates/rusty-sponge
+git-lfs	4221	Compare	Inspect the existing Rust client before any protocol work.	https://crates.io/crates/git-lfs

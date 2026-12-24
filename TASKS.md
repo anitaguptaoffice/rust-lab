@@ -1,7 +1,15 @@
 # Task queue
 
+## R003 · Screen everyday CLI candidates · Initial survey complete
+
+[Findings and limitations](research/R003/README.md) · [Ranked experiments](research/R003/ranking.md). The pool contains 500 tools. Paired searches cover 47 plus one external control. No implementation approved.
+
+## R004 · Bats parallel backend compatibility · Proposed
+
+Use the pinned sources and acceptance cases in R003. Check current versions as well. Prefer existing configuration or an upstream patch when sufficient. Record actual output before proposing a new tool.
+
 <a id="r002"></a>
-## R002 · Everyday developer CLI workflows · Ready
+## R002 · Everyday developer CLI workflows · Paused after R003
 
 Start with [resuming parallel work after inputs change](research/cli-shortlist.md). Work on branch `research/R002`. Read the [selection criteria](research/README.md).
 

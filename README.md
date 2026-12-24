@@ -2,7 +2,7 @@
 
 Rust Lab explores command-line tools developers reach for during everyday work. We start with a repeated task, reproduce the friction with existing tools and measure whether a small Rust program would improve the workflow.
 
-Start with [R002 in the task queue](TASKS.md#r002). The [shortlist](research/cli-shortlist.md) covers resumable batch commands, executable resolution and local development ports. These are research questions, not implemented commands.
+See the [CLI opportunity survey](research/R003/README.md), [30 ranked investigations](research/R003/ranking.md) and [task queue](TASKS.md). No standalone rewrite has been selected.
 
 ## Quick start
 
