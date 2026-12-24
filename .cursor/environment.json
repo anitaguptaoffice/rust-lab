@@ -1,0 +1,4 @@
+{
+  "name": "rust-lab",
+  "install": "[ ! -d '/agent/repos/rust-lab' ] || cd '/agent/repos/rust-lab' || exit $?\nif [ -x ./scripts/setup-env.sh ]; then\n  ./scripts/setup-env.sh\nelse\n  echo 'scripts/setup-env.sh is not present on this revision; skipping environment bootstrap'\nfi\ncargo fetch --locked\ncargo build --locked --workspace\ncargo build --release --locked --workspace"
+}
