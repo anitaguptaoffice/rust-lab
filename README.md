@@ -8,12 +8,16 @@ Start with [R002 in the task queue](TASKS.md#r002). The [shortlist](research/cli
 
 Use stable Rust with Cargo, rustfmt and Clippy. Run from the repository root.
 
+On a fresh Ubuntu or Debian machine, or in a Cloud Agent, run `./scripts/setup-env.sh` first. It installs the pinned toolchain, benchmark tools and the `rust-anything` CLI. Then `rust-anything doctor` reports remaining optional runtimes.
+
 ```sh
+./scripts/setup-env.sh
 ./scripts/check.sh
 cargo run --release --locked -p lab-time -- rustc --version
+rust-anything doctor
 ```
 
-The first command checks formatting, lints and tests. The second demonstrates [lab-time](benchmarks/README.md), which runs its command five times.
+`./scripts/check.sh` checks formatting, lints and tests. The `lab-time` command demonstrates [lab-time](benchmarks/README.md), which runs its command five times.
 
 ## Layout
 
