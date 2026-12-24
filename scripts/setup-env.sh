@@ -228,6 +228,14 @@ ensure_rust_anything() {
   rust-anything --version
 }
 
+ensure_cursor_agent() {
+  # doctor checks $HOME/.cursor, not the project .cursor/ tree.
+  # setup --agent cursor keeps other Cursor settings and is safe to rerun.
+  need_cmd rust-anything || die "rust-anything is required before Cursor agent setup"
+  log "rust-anything: registering Cursor MCP server and skill"
+  rust-anything setup --agent cursor
+}
+
 print_summary() {
   log ""
   log "=== tool versions ==="
@@ -249,4 +257,5 @@ print_summary() {
 install_system_packages
 ensure_rust_toolchain
 ensure_rust_anything
+ensure_cursor_agent
 print_summary
