@@ -8,7 +8,7 @@ Start with [R002 in the task queue](TASKS.md#r002). The [shortlist](research/cli
 
 Use stable Rust with Cargo, rustfmt and Clippy. Run from the repository root.
 
-On a fresh Ubuntu or Debian machine, or in a Cloud Agent, run `./scripts/setup-env.sh` first. It installs the pinned toolchain, benchmark tools and the `rust-anything` CLI. Then `rust-anything doctor` reports remaining optional runtimes.
+On a fresh Ubuntu or Debian machine, or in a Cloud Agent, run `./scripts/setup-env.sh` first. It installs the pinned toolchain, benchmark tools and the `rust-anything` CLI, then registers the Cursor MCP server and workflow skill in `$HOME/.cursor/` so `rust-anything doctor` can pass its Cursor checks. The repository also ships project-level [`.cursor/mcp.json`](.cursor/mcp.json) and [`.cursor/skills/rust-anything/`](.cursor/skills/rust-anything/). `rust-anything doctor` still reports remaining optional runtimes.
 
 ```sh
 ./scripts/setup-env.sh
