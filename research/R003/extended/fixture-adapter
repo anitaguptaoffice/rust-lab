@@ -1,0 +1,29 @@
+#!/usr/bin/env python3
+"""Experiment only. Accept exactly the Bats 1.14 synthetic calls in bats_check.py."""
+import os
+import shlex
+import sys
+import subprocess
+
+args = sys.argv[1:]
+rush = os.environ.get("FIXTURE_BACKEND") == "rush"
+if args == ["--version"] and rush:
+    os.execvp("rush", ["rush", "--version"])
+if args == ["--version"]:
+    os.execvp("rust-parallel", ["rust-parallel", "--version"])
+abort = ["--halt", "now,fail=1"]
+prefix = ["--keep-order", "--jobs", "2"]
+extra = abort if args[3:5] == abort else []
+if args[:-4] != prefix + extra + ["--", "bats-exec-file"] or args[-3:-1] != ["{#}", "{}"]:
+    sys.exit("unexpected fixture command")
+if rush:
+    flags = ["--stop-on-error"] if extra else []
+    quoted = "".join(shlex.quote(line.rstrip("\n")) + "\n" for line in sys.stdin)
+    call = ["rush", *prefix, *flags, "--", "bats-exec-file", *args[-4:-1], shlex.quote(args[-1])]
+    sys.exit(subprocess.run(call, input=quoted, text=True).returncode)
+command = ["rust-parallel", *prefix, "--regex", r"^(\d+)\t(.*)$"]
+if extra:
+    command.append("--exit-on-error")
+command += ["--", "bats-exec-file", *shlex.split(args[-4]), "{1}", "{2}", args[-1]]
+numbered = "".join(f"{i}\t{line}" for i, line in enumerate(sys.stdin, 1))
+sys.exit(subprocess.run(command, input=numbered, text=True).returncode)

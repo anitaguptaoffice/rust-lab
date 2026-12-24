@@ -1,12 +1,12 @@
 # Task queue
 
-## R003 · Screen everyday CLI candidates · Initial survey complete
+## R003 · CLI screening complete
 
-[Findings and limitations](research/R003/README.md) · [Ranked experiments](research/R003/ranking.md). The pool contains 500 tools. Paired searches cover 47 plus one external control. No implementation approved.
+[Follow-up](research/R003/extended/README.md) covers the remaining 453 entries. Overall, 116 of 500 received paired searches. The other 384 have scope decisions. See the [first survey](research/R003/README.md) for the original ranking.
 
-## R004 · Bats parallel backend compatibility · Proposed
+## R004 · Bats parallel backend compatibility · Complete
 
-Use the pinned sources and acceptance cases in R003. Check current versions as well. Prefer existing configuration or an upstream patch when sufficient. Record actual output before proposing a new tool.
+[Observed behavior and development scope](research/R003/extended/README.md#development-handoff). GNU Parallel passes. A narrow rust-parallel cancellation patch is proposed. No new scheduler or upstream submission is approved.
 
 <a id="r002"></a>
 ## R002 · Everyday developer CLI workflows · Paused after R003

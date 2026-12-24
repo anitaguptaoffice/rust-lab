@@ -1,0 +1,60 @@
+# Formula names | disposition | evidence URL | reason
+act|upstream|https://github.com/nektos/act/issues/6291|Matrix scheduling is separable from workflow emulation.
+aria2|hold|https://crates.io/crates/aria2-core|Multiple protocols make CLI parity expensive. Check library scope.
+asdf pyenv|compare|https://github.com/jdx/mise|Existing toolchain management covers common switching.
+autoconf|compare|https://crates.io/crates/autoconf-rs|Direct port lead.
+bash|compare|https://github.com/reubeno/brush|Shell semantics have an existing Rust effort.
+black|compare|https://docs.astral.sh/ruff/formatter/|Existing Python formatter.
+buf|hold|https://github.com/helsing-ai/buffrs|Separate registry compatibility from protobuf dependency management.
+chezmoi stow|compare|https://github.com/SuperCuber/dotter|Already a Rust dotfile workflow.
+cmake make|hold|https://github.com/evmar/n2|Testing generated build execution is cheaper than reproducing the configuration language.
+coreutils|compare|https://github.com/uutils/coreutils|Existing compatibility effort.
+curl httpie|compare|https://github.com/ducaale/xh|Interactive HTTP clients exist. Full curl protocol parity is a separate goal.
+direnv|compare|https://github.com/Mic92/direnv-instant|Non-blocking integration already targets activation delays.
+dos2unix|compare|https://github.com/spitfire05/rnc|Direct implementation lead.
+doxygen|hold|https://github.com/docleaf-labs/docleaf|Check consuming existing XML before building another frontend.
+findutils|compare|https://github.com/uutils/findutils|Existing compatibility effort.
+fswatch|compare|https://github.com/watchexec/watchexec|Command-on-change already covered.
+fzf|compare|https://github.com/skim-rs/skim|Existing Rust fuzzy finder.
+gawk|compare|https://github.com/uutils/awk|Existing language implementation.
+gh glab|hold|https://github.com/rcieri/glab-tui|Provider API evolution dominates. No repeated workflow shown to require a rewrite.
+git|compare|https://github.com/GitoxideLabs/gitoxide|Existing implementation effort.
+gnu-sed|compare|https://github.com/uutils/red|Existing sed implementation lead.
+gnu-tar|hold|https://github.com/composefs/tar-rs|Library availability alone gives no reason to clone a CLI.
+go-task|upstream|https://github.com/go-task/task/issues/3133|Isolate repeated source globbing before considering a scheduler.
+goreleaser|hold|https://github.com/mre/cargo-deliver|Existing Cargo integration calls GoReleaser. Publishing integrations would dominate.
+graphviz|compare|https://github.com/nadavrot/layout|DOT layout already has a Rust implementation.
+grep ugrep the_silver_searcher|compare|https://github.com/BurntSushi/ripgrep|Common recursive search already covered.
+gum|hold|https://crates.io/crates/rust-gum|Library lead only. No reason to recreate a prompt suite yet.
+jq|compare|https://github.com/01mf02/jaq|Existing filter language implementation.
+kcov|upstream|https://github.com/SimonKagstrom/kcov/issues/506|Measure child instrumentation separately before attributing cost to language.
+kubectx|compare|https://github.com/kubie-org/kubie|Existing Rust context switcher.
+lefthook pre-commit|compare|https://github.com/j178/prek|Existing hook management. Check configuration differences first.
+license-eye|hold|https://github.com/apache/skywalking-eyes|No verified reason to replace header checks.
+markdownlint-cli|compare|https://github.com/rvben/rumdl|Existing Markdown linter and formatter.
+ncdu|compare|https://github.com/bootandy/dust|Disk usage reporting already covered.
+ninja|compare|https://github.com/evmar/n2|Direct Ninja-compatible build effort.
+overmind|hold|https://github.com/DarthSim/overmind|Persistent Procfile supervision and finite job cancellation have different requirements.
+pandoc|hold|https://crates.io/crates/ferrodoc|Too many format pairs without a single measured bottleneck.
+pigz|compare|https://github.com/sstadick/crabz|Parallel compression already available.
+pipx virtualenv|compare|https://docs.astral.sh/uv/|Tool installation and virtual environments covered.
+pkgconf|hold|https://crates.io/crates/pkgconfx|Test actual linker output differences first.
+plantuml|compare|https://crates.io/crates/plantuml-little|Existing renderer for a subset.
+pnpm|compare|https://github.com/pnpm/pnpm|Upstream already has Rust work.
+prettier|compare|https://biomejs.dev/|JS formatting already covered for common workflows.
+pv|compare|https://crates.io/crates/rusty-pv|Direct port lead.
+python-yq yq|compare|https://crates.io/crates/rsyq|Compare dialects before proposing another YAML query command.
+rclone|hold|https://github.com/rclone/rclone|Cloud backend maintenance dominates a full replacement.
+restic|compare|https://github.com/rustic-rs/rustic|Existing Rust backup tool.
+rsync|compare|https://github.com/oferchen/rsync|Existing compatibility effort.
+sevenzip|compare|https://crates.io/crates/sevenz-rust2|Archive libraries exist. No measured CLI bottleneck for extraction.
+tmux|compare|https://github.com/zellij-org/zellij|Multiplexer already available.
+trash-cli|compare|https://crates.io/crates/rtrash|Existing implementation. Check list latency before replacing it.
+tree|compare|https://github.com/eza-community/eza|Tree output exists.
+vale|upstream|https://github.com/vale-cli/vale/issues/1233|Investigate version regression first.
+watch|compare|https://github.com/sachaos/viddy|Existing interactive watch replacement.
+wget|hold|https://www.gnu.org/software/wget/|No demonstrated gap in basic transfers. Recursive mirroring needs separate evidence.
+xz|hold|https://crates.io/crates/xz-native|Codec work exists. No demonstrated command-level advantage.
+zoxide|compare|https://github.com/ajeetdsouza/zoxide|Already written in Rust.
+zstd|hold|https://crates.io/crates/zstd-native|Codec library effort. No demonstrated command-level advantage.
+unzip|hold|https://crates.io/crates/unzip|Extraction is available as a library. Need a concrete command-level gap.

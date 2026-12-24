@@ -27,11 +27,10 @@ def probe(service, name):
     return json.loads(subprocess.check_output(cmd, timeout=30))
 
 
-if __name__ == "__main__":
-    service = sys.argv[1]
+def scan(service, targets):
     assert service in ("github", "crates")
     CACHE.mkdir(parents=True, exist_ok=True)
-    for name in TARGETS:
+    for name in targets:
         path = CACHE / f"{service}-{name}.json"
         if path.exists():
             continue
@@ -40,3 +39,7 @@ if __name__ == "__main__":
         except (ValueError, subprocess.SubprocessError):
             print("Missing", name, flush=True)
         time.sleep(2.2 if service == "github" else 1.1)
+
+
+if __name__ == "__main__":
+    scan(sys.argv[1], TARGETS)

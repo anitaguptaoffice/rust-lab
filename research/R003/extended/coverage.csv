@@ -1,0 +1,454 @@
+name,pass,decision,reference,note
+gh,paired,hold,https://github.com/rcieri/glab-tui,Provider API evolution dominates. No repeated workflow shown to require a rewrite.
+node,filter,platform,https://nodejs.org/,See category definitions
+awscli,filter,service,https://aws.amazon.com/cli/,See category definitions
+uv,filter,rust,https://docs.astral.sh/uv/,See category definitions
+ffmpeg,filter,media,https://ffmpeg.org/,See category definitions
+git,paired,compare,https://github.com/GitoxideLabs/gitoxide,Existing implementation effort.
+cmake,paired,hold,https://github.com/evmar/n2,Testing generated build execution is cheaper than reproducing the configuration language.
+go,filter,platform,https://go.dev/,See category definitions
+pkgconf,paired,hold,https://crates.io/crates/pkgconfx,Test actual linker output differences first.
+mise,filter,rust,https://mise.jdx.dev/,See category definitions
+coreutils,paired,compare,https://github.com/uutils/coreutils,Existing compatibility effort.
+pipx,paired,compare,https://docs.astral.sh/uv/,Tool installation and virtual environments covered.
+jq,paired,compare,https://github.com/01mf02/jaq,Existing filter language implementation.
+imagemagick,filter,media,https://imagemagick.org,See category definitions
+poppler,filter,library,https://poppler.freedesktop.org/,See category definitions
+docker,filter,server,https://www.docker.com/,See category definitions
+ollama,filter,server,https://ollama.com/,See category definitions
+yt-dlp,filter,media,https://github.com/yt-dlp/yt-dlp,See category definitions
+pyenv,paired,compare,https://github.com/jdx/mise,Existing toolchain management covers common switching.
+yq,paired,compare,https://crates.io/crates/rsyq,Compare dialects before proposing another YAML query command.
+tmux,paired,compare,https://github.com/zellij-org/zellij,Multiplexer already available.
+pnpm,paired,compare,https://github.com/pnpm/pnpm,Upstream already has Rust work.
+xz,paired,hold,https://crates.io/crates/xz-native,Codec work exists. No demonstrated command-level advantage.
+fzf,paired,compare,https://github.com/skim-rs/skim,Existing Rust fuzzy finder.
+ripgrep,filter,rust,https://github.com/BurntSushi/ripgrep,See category definitions
+gnupg,filter,domain,https://gnupg.org/,See category definitions
+kubernetes-cli,filter,service,https://kubernetes.io/docs/reference/kubectl/,See category definitions
+neovim,filter,interactive,https://neovim.io/,See category definitions
+gcc,filter,platform,https://gcc.gnu.org/,See category definitions
+helm,filter,service,https://helm.sh/,See category definitions
+glab,paired,hold,https://github.com/rcieri/glab-tui,Provider API evolution dominates. No repeated workflow shown to require a rewrite.
+mole,filter,apple,https://mole.fit,See category definitions
+just,filter,rust,https://just.systems,See category definitions
+opencode,filter,interactive,https://opencode.ai,See category definitions
+pandoc,paired,hold,https://crates.io/crates/ferrodoc,Too many format pairs without a single measured bottleneck.
+protobuf,filter,ecosystem,https://protobuf.dev/,See category definitions
+hello,filter,niche,https://www.gnu.org/software/hello/,See category definitions
+ninja,paired,compare,https://github.com/evmar/n2,Direct Ninja-compatible build effort.
+cloudflared,filter,service,https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/,See category definitions
+graphviz,paired,compare,https://github.com/nadavrot/layout,DOT layout already has a Rust implementation.
+redis,filter,server,https://redis.io/,See category definitions
+lazygit,filter,interactive,https://github.com/jesseduffield/lazygit/,See category definitions
+harfbuzz,filter,library,https://github.com/harfbuzz/harfbuzz,See category definitions
+rust,filter,rust,https://www.rust-lang.org/,See category definitions
+llvm,filter,platform,https://llvm.org/,See category definitions
+starship,filter,rust,https://starship.rs/,See category definitions
+glib,filter,library,https://docs.gtk.org/glib/,See category definitions
+wget,paired,hold,https://www.gnu.org/software/wget/,No demonstrated gap in basic transfers. Recursive mirroring needs separate evidence.
+llama.cpp,filter,niche,https://llama.app,See category definitions
+tree,paired,compare,https://github.com/eza-community/eza,Tree output exists.
+curl,paired,compare,https://github.com/ducaale/xh,Interactive HTTP clients exist. Full curl protocol parity is a separate goal.
+maven,filter,ecosystem,https://maven.apache.org/,See category definitions
+gnu-tar,paired,hold,https://github.com/composefs/tar-rs,Library availability alone gives no reason to clone a CLI.
+vim,filter,interactive,https://www.vim.org/,See category definitions
+tesseract,filter,media,https://tesseract-ocr.github.io/,See category definitions
+fd,filter,rust,https://github.com/sharkdp/fd,See category definitions
+php,filter,platform,https://www.php.net/,See category definitions
+mkcert,filter,domain,https://github.com/FiloSottile/mkcert,See category definitions
+bash,paired,compare,https://github.com/reubeno/brush,Shell semantics have an existing Rust effort.
+openjdk,filter,platform,https://openjdk.org/,See category definitions
+libpq,filter,library,https://www.postgresql.org/docs/current/libpq.html,See category definitions
+nmap,filter,domain,https://nmap.org/,See category definitions
+ruby,filter,platform,https://www.ruby-lang.org/,See category definitions
+htop,filter,interactive,https://htop.dev/,See category definitions
+rclone,paired,hold,https://github.com/rclone/rclone,Cloud backend maintenance dominates a full replacement.
+qemu,filter,platform,https://www.qemu.org/,See category definitions
+zsh,filter,ecosystem,https://www.zsh.org/,See category definitions
+ansible,filter,ecosystem,https://www.ansible.com/,See category definitions
+colima,filter,apple,https://colima.run,See category definitions
+atuin,filter,rust,https://atuin.sh/,See category definitions
+mint,filter,apple,https://github.com/yonaskolb/Mint,See category definitions
+fastfetch,filter,interactive,https://github.com/fastfetch-cli/fastfetch,See category definitions
+mysql,filter,server,https://github.com/mysql/mysql-server,See category definitions
+bat,filter,rust,https://github.com/sharkdp/bat,See category definitions
+librsvg,filter,library,https://wiki.gnome.org/Projects/LibRsvg,See category definitions
+zoxide,paired,compare,https://github.com/ajeetdsouza/zoxide,Already written in Rust.
+flyctl,filter,service,https://fly.io,See category definitions
+rtk,filter,rust,https://www.rtk-ai.app/,See category definitions
+podman,filter,server,https://podman.io/,See category definitions
+pango,filter,library,https://www.gtk.org/docs/architecture/pango,See category definitions
+ghostscript,filter,media,https://www.ghostscript.com/,See category definitions
+powershell,filter,platform,https://github.com/PowerShell/PowerShell,See category definitions
+hugo,filter,ecosystem,https://gohugo.io/,See category definitions
+tailscale,filter,service,https://tailscale.com,See category definitions
+deno,filter,rust,https://deno.com/,See category definitions
+whisper.cpp,filter,media,https://github.com/ggml-org/whisper.cpp,See category definitions
+chezmoi,paired,compare,https://github.com/SuperCuber/dotter,Already a Rust dotfile workflow.
+fish,filter,rust,https://fishshell.com,See category definitions
+k9s,filter,interactive,https://k9scli.io/,See category definitions
+eza,filter,rust,https://eza.rocks,See category definitions
+exiftool,filter,media,https://exiftool.org,See category definitions
+composer,filter,ecosystem,https://getcomposer.org/,See category definitions
+gnutls,filter,library,https://gnutls.org/,See category definitions
+gitleaks,filter,domain,https://gitleaks.io/,See category definitions
+btop,filter,interactive,https://github.com/aristocratos/btop,See category definitions
+aria2,paired,hold,https://crates.io/crates/aria2-core,Multiple protocols make CLI parity expensive. Check library scope.
+rsync,paired,compare,https://github.com/oferchen/rsync,Existing compatibility effort.
+direnv,paired,compare,https://github.com/Mic92/direnv-instant,Non-blocking integration already targets activation delays.
+trivy,filter,domain,https://trivy.dev/,See category definitions
+argocd,filter,service,https://argoproj.github.io/cd/,See category definitions
+golangci-lint,filter,ecosystem,https://golangci-lint.run/,See category definitions
+zstd,paired,hold,https://crates.io/crates/zstd-native,Codec library effort. No demonstrated command-level advantage.
+fastlane,filter,apple,https://fastlane.tools,See category definitions
+sevenzip,paired,compare,https://crates.io/crates/sevenz-rust2,Archive libraries exist. No measured CLI bottleneck for extraction.
+ruff,filter,rust,https://docs.astral.sh/ruff/,See category definitions
+ruby-build,filter,ecosystem,https://rbenv.org/man/ruby-build.1,See category definitions
+rustup,filter,rust,https://rust-lang.github.io/rustup/,See category definitions
+sqlite,filter,platform,https://sqlite.org/index.html,See category definitions
+pre-commit,paired,compare,https://github.com/j178/prek,Existing hook management. Check configuration differences first.
+docker-buildx,filter,ecosystem,https://docs.docker.com/buildx/working-with-buildx/,See category definitions
+lua,filter,platform,https://www.lua.org/,See category definitions
+oras,filter,service,https://oras.land,See category definitions
+himalaya,filter,rust,https://pimalaya.org,See category definitions
+unbound,filter,server,https://www.unbound.net,See category definitions
+openai-whisper,filter,media,https://github.com/openai/whisper,See category definitions
+nginx,filter,server,https://nginx.org/,See category definitions
+scrcpy,filter,media,https://github.com/Genymobile/scrcpy,See category definitions
+xcodes,filter,apple,https://github.com/XcodesOrg/xcodes,See category definitions
+mas,filter,apple,https://github.com/mas-cli/mas,See category definitions
+hf,filter,service,https://huggingface.co/docs/huggingface_hub/guides/cli,See category definitions
+tilt,filter,server,https://tilt.dev/,See category definitions
+aom,filter,library,https://aomedia.googlesource.com/aom,See category definitions
+telnet,filter,niche,https://opensource.apple.com/,See category definitions
+azcopy,filter,service,https://github.com/Azure/azure-storage-azcopy,See category definitions
+p7zip,filter,niche,https://github.com/p7zip-project/p7zip,See category definitions
+opentofu,filter,ecosystem,https://opentofu.org/,See category definitions
+autoconf,paired,compare,https://crates.io/crates/autoconf-rs,Direct port lead.
+herdr,filter,interactive,https://herdr.dev,See category definitions
+terragrunt,filter,service,https://terragrunt.gruntwork.io/,See category definitions
+ast-grep,filter,rust,https://ast-grep.github.io/,See category definitions
+dotnet,filter,platform,https://dotnet.microsoft.com/,See category definitions
+yazi,filter,rust,https://yazi-rs.github.io,See category definitions
+nss,filter,library,https://firefox-source-docs.mozilla.org/security/nss/index.html,See category definitions
+tfenv,filter,ecosystem,https://github.com/tfutils/tfenv,See category definitions
+k3d,filter,service,https://k3d.io,See category definitions
+sops,filter,domain,https://getsops.io/,See category definitions
+watch,paired,compare,https://github.com/sachaos/viddy,Existing interactive watch replacement.
+virtualenv,paired,compare,https://docs.astral.sh/uv/,Tool installation and virtual environments covered.
+mysql-client,filter,service,https://github.com/mysql/mysql-server,See category definitions
+pipenv,filter,ecosystem,https://github.com/pypa/pipenv,See category definitions
+libpng,filter,library,https://www.libpng.org/pub/png/libpng.html,See category definitions
+asdf,paired,compare,https://github.com/jdx/mise,Existing toolchain management covers common switching.
+libheif,filter,library,https://www.libde265.org/,See category definitions
+poetry,filter,ecosystem,https://python-poetry.org/,See category definitions
+iperf3,filter,niche,https://github.com/esnet/iperf,See category definitions
+go-task,paired,upstream,https://github.com/go-task/task/issues/3133,Isolate repeated source globbing before considering a scheduler.
+cairo,filter,library,https://cairographics.org/,See category definitions
+gnu-sed,paired,compare,https://github.com/uutils/red,Existing sed implementation lead.
+libxml2,filter,library,https://gitlab.gnome.org/GNOME/libxml2/-/wikis/home,See category definitions
+mpv,filter,media,https://mpv.io,See category definitions
+license-eye,paired,hold,https://github.com/apache/skywalking-eyes,No verified reason to replace header checks.
+ffmpeg-full,filter,media,https://ffmpeg.org/,See category definitions
+rbenv,filter,ecosystem,https://rbenv.org,See category definitions
+jupyterlab,filter,interactive,https://jupyter.org/,See category definitions
+libtiff,filter,library,https://libtiff.gitlab.io/libtiff/,See category definitions
+age,filter,domain,https://github.com/FiloSottile/age,See category definitions
+cliclick,filter,apple,https://www.bluem.net/jump/cliclick/,See category definitions
+libimobiledevice,filter,library,https://www.libimobiledevice.org/,See category definitions
+jpeg-xl,filter,library,https://jpeg.org/jpegxl/index.html,See category definitions
+vale,paired,upstream,https://github.com/vale-cli/vale/issues/1233,Investigate version regression first.
+jfrog-cli,filter,service,https://docs.jfrog.com/integrations/docs/jfrog-cli,See category definitions
+python-yq,paired,compare,https://crates.io/crates/rsyq,Compare dialects before proposing another YAML query command.
+semgrep,filter,domain,https://semgrep.dev,See category definitions
+llmfit,filter,rust,https://github.com/AlexsJones/llmfit,See category definitions
+qpdf,filter,media,https://qpdf.sourceforge.io/,See category definitions
+caddy,filter,server,https://caddyserver.com/,See category definitions
+tree-sitter-cli,filter,rust,https://tree-sitter.github.io,See category definitions
+sshpass,filter,domain,https://sourceforge.net/projects/sshpass/,See category definitions
+glow,filter,interactive,https://github.com/charmbracelet/glow,See category definitions
+zig,filter,platform,https://ziglang.org/,See category definitions
+wimlib,filter,media,https://wimlib.net/,See category definitions
+railway,filter,service,https://railway.com/,See category definitions
+aws-sam-cli,filter,service,https://aws.amazon.com/serverless/sam/,See category definitions
+mongosh,filter,service,https://www.mongodb.com/try/download/shell,See category definitions
+fnm,filter,rust,https://github.com/Schniz/fnm,See category definitions
+freetype,filter,library,https://www.freetype.org/,See category definitions
+zellij,filter,rust,https://zellij.dev,See category definitions
+qwen-code,filter,interactive,https://github.com/QwenLM/qwen-code,See category definitions
+webp,filter,library,https://developers.google.com/speed/webp/,See category definitions
+numpy,filter,library,https://www.numpy.org/,See category definitions
+pi-coding-agent,filter,interactive,https://pi.dev/,See category definitions
+subversion,filter,platform,https://subversion.apache.org/,See category definitions
+binutils,filter,platform,https://www.gnu.org/software/binutils/binutils.html,See category definitions
+httpie,paired,compare,https://github.com/ducaale/xh,Interactive HTTP clients exist. Full curl protocol parity is a separate goal.
+freetds,filter,library,https://www.freetds.org/,See category definitions
+lld,filter,platform,https://lld.llvm.org/,See category definitions
+ocrmypdf,filter,media,https://ocrmypdf.readthedocs.io/en/latest/,See category definitions
+little-cms2,filter,library,https://www.littlecms.com/,See category definitions
+k6,filter,niche,https://k6.io,See category definitions
+lima,filter,apple,https://lima-vm.io/,See category definitions
+uutils-coreutils,filter,rust,https://uutils.org/coreutils/,See category definitions
+gobject-introspection,filter,library,https://gi.readthedocs.io/en/latest/,See category definitions
+summarize,filter,interactive,https://summarize.sh,See category definitions
+qt,filter,library,https://www.qt.io/,See category definitions
+trufflehog,filter,domain,https://trufflesecurity.com/,See category definitions
+vips,filter,media,https://github.com/libvips/libvips,See category definitions
+c-ares,filter,library,https://c-ares.org/,See category definitions
+tcl-tk,filter,platform,https://www.tcl-lang.org,See category definitions
+act,paired,upstream,https://github.com/nektos/act/issues/6291,Matrix scheduling is separable from workflow emulation.
+mosh,filter,niche,https://mosh.org,See category definitions
+expat,filter,library,https://libexpat.github.io/,See category definitions
+socat,filter,niche,http://www.dest-unreach.org/socat/,See category definitions
+duckdb,filter,platform,https://www.duckdb.org,See category definitions
+opencv,filter,library,https://opencv.org/,See category definitions
+uutils-findutils,filter,rust,https://uutils.org/findutils/,See category definitions
+unar,filter,media,https://theunarchiver.com/command-line,See category definitions
+supabase,filter,service,https://supabase.com/docs/reference/cli/about,See category definitions
+firebase-cli,filter,service,https://firebase.google.com/docs/cli/,See category definitions
+zizmor,filter,rust,https://docs.zizmor.sh/,See category definitions
+gdk-pixbuf,filter,library,https://gtk.org,See category definitions
+oh-my-posh,filter,niche,https://ohmyposh.dev,See category definitions
+ctlptl,filter,service,https://github.com/tilt-dev/ctlptl,See category definitions
+cosign,filter,domain,https://github.com/sigstore/cosign,See category definitions
+guile,filter,platform,https://www.gnu.org/software/guile/,See category definitions
+allure,filter,ecosystem,https://allurereport.org/,See category definitions
+yarn,filter,ecosystem,https://yarnpkg.com/,See category definitions
+doctl,filter,service,https://docs.digitalocean.com/reference/doctl/,See category definitions
+agent-browser,filter,interactive,https://agent-browser.dev/,See category definitions
+kind,filter,service,https://kind.sigs.k8s.io/,See category definitions
+typos-cli,filter,rust,https://github.com/crate-ci/typos,See category definitions
+openssh,filter,domain,https://www.openssh.com/,See category definitions
+gdal,filter,library,https://gdal.org/en/stable/,See category definitions
+jpeg,filter,library,https://www.ijg.org/,See category definitions
+bun,filter,platform,https://bun.com/,See category definitions
+dart-sdk,filter,platform,https://dart.dev,See category definitions
+cliproxyapi,filter,niche,https://github.com/router-for-me/CLIProxyAPI,See category definitions
+syncthing,filter,server,https://syncthing.net/,See category definitions
+bitwarden-cli,filter,domain,https://bitwarden.com/,See category definitions
+wireshark,filter,domain,https://www.wireshark.org,See category definitions
+luajit,filter,platform,https://luajit.org/luajit.html,See category definitions
+smartmontools,filter,niche,https://www.smartmontools.org/,See category definitions
+grpc,filter,library,https://grpc.io/,See category definitions
+temporal,filter,service,https://temporal.io/,See category definitions
+minikube,filter,service,https://minikube.sigs.k8s.io/,See category definitions
+sccache,filter,rust,https://github.com/mozilla/sccache,See category definitions
+topgrade,filter,rust,https://github.com/topgrade-rs/topgrade,See category definitions
+kubectx,paired,compare,https://github.com/kubie-org/kubie,Existing Rust context switcher.
+make,paired,hold,https://github.com/evmar/n2,Testing generated build execution is cheaper than reproducing the configuration language.
+gawk,paired,compare,https://github.com/uutils/awk,Existing language implementation.
+rust-analyzer,filter,rust,https://rust-analyzer.github.io/,See category definitions
+nushell,filter,rust,https://www.nushell.sh,See category definitions
+gogcli,filter,service,https://gogcli.sh,See category definitions
+television,filter,rust,https://alexpasmantier.github.io/television/,See category definitions
+pyenv-virtualenv,filter,ecosystem,https://github.com/pyenv/pyenv-virtualenv,See category definitions
+docker-credential-helper,filter,domain,https://github.com/docker/docker-credential-helpers,See category definitions
+jj,filter,rust,https://github.com/jj-vcs/jj,See category definitions
+openshift-cli,filter,service,https://www.openshift.com/,See category definitions
+sourcery,filter,ecosystem,https://github.com/krzysztofzablocki/Sourcery,See category definitions
+openvpn,filter,domain,https://openvpn.net/community/,See category definitions
+gsasl,filter,library,https://www.gnu.org/software/gsasl/,See category definitions
+oci-cli,filter,service,https://docs.cloud.oracle.com/iaas/Content/API/Concepts/cliconcepts.htm,See category definitions
+glances,filter,interactive,https://nicolargo.github.io/glances/,See category definitions
+container,filter,apple,https://apple.github.io/container/documentation/,See category definitions
+wrangler,filter,service,https://developers.cloudflare.com/workers/,See category definitions
+biome,filter,rust,https://biomejs.dev/,See category definitions
+aws-vault,filter,domain,https://github.com/ByteNess/aws-vault,See category definitions
+bubblewrap,filter,domain,https://github.com/containers/bubblewrap,See category definitions
+jadx,filter,domain,https://github.com/skylot/jadx,See category definitions
+lefthook,paired,compare,https://github.com/j178/prek,Existing hook management. Check configuration differences first.
+libavif,filter,library,https://github.com/AOMediaCodec/libavif,See category definitions
+ugrep,paired,compare,https://github.com/BurntSushi/ripgrep,Common recursive search already covered.
+sdl2-compat,filter,library,https://github.com/libsdl-org/sdl2-compat,See category definitions
+p11-kit,filter,library,https://p11-glue.github.io/p11-glue/p11-kit.html,See category definitions
+sonar-scanner,filter,service,https://docs.sonarqube.org/latest/analysis/scan/sonarscanner/,See category definitions
+sbt,filter,ecosystem,https://www.scala-sbt.org/,See category definitions
+gstreamer,filter,library,https://gstreamer.freedesktop.org/,See category definitions
+fontconfig,filter,library,https://wiki.freedesktop.org/www/Software/fontconfig/,See category definitions
+qrencode,filter,media,https://fukuchi.org/works/qrencode/index.html.en,See category definitions
+unzip,paired,hold,https://crates.io/crates/unzip,Extraction is available as a library. Need a concrete command-level gap.
+dust,filter,rust,https://github.com/bootandy/dust,See category definitions
+pulumi,filter,service,https://www.pulumi.com/,See category definitions
+unixodbc,filter,library,https://www.unixodbc.org/,See category definitions
+freerdp,filter,niche,https://www.freerdp.com/,See category definitions
+imagemagick-full,filter,media,https://imagemagick.org,See category definitions
+syft,filter,domain,https://github.com/anchore/syft,See category definitions
+gauche,filter,platform,https://practical-scheme.net/gauche/,See category definitions
+mariadb,filter,server,https://mariadb.org/,See category definitions
+skopeo,filter,service,https://github.com/podman-container-tools/skopeo,See category definitions
+perl,filter,platform,https://www.perl.org/,See category definitions
+lazydocker,filter,service,https://github.com/jesseduffield/lazydocker,See category definitions
+bison,filter,ecosystem,https://www.gnu.org/software/bison/,See category definitions
+mongodb-atlas-cli,filter,service,https://www.mongodb.com/docs/atlas/cli/stable/,See category definitions
+certbot,filter,domain,https://certbot.eff.org/,See category definitions
+checkov,filter,domain,https://www.checkov.io/,See category definitions
+git-gui,filter,interactive,https://git-scm.com,See category definitions
+stress-ng,filter,niche,https://github.com/ColinIanKing/stress-ng,See category definitions
+graphicsmagick,filter,media,https://graphicsmagick.sourceforge.io/,See category definitions
+osv-scanner,filter,domain,https://google.github.io/osv-scanner/,See category definitions
+mtr,filter,niche,https://www.bitwizard.nl/mtr/,See category definitions
+pv,paired,compare,https://crates.io/crates/rusty-pv,Direct port lead.
+fbthrift,filter,library,https://github.com/meta/fbthrift,See category definitions
+prettier,paired,compare,https://biomejs.dev/,JS formatting already covered for common workflows.
+nano,filter,interactive,https://www.nano-editor.org/,See category definitions
+tectonic,filter,rust,https://tectonic-typesetting.github.io/,See category definitions
+grype,filter,domain,https://github.com/anchore/grype,See category definitions
+chibi-scheme,filter,platform,https://github.com/ashinn/chibi-scheme,See category definitions
+bottom,filter,rust,https://clementtsang.github.io/bottom/,See category definitions
+glslang,filter,library,https://www.khronos.org/opengles/sdk/Reference-Compiler/,See category definitions
+worktrunk,filter,rust,https://worktrunk.dev,See category definitions
+gallery-dl,filter,media,https://codeberg.org/mikf/gallery-dl,See category definitions
+dos2unix,paired,compare,https://github.com/spitfire05/rnc,Direct implementation lead.
+wireguard-tools,filter,domain,https://www.wireguard.com/,See category definitions
+block-goose-cli,filter,rust,https://goose-docs.ai/,See category definitions
+typst,filter,rust,https://typst.app/,See category definitions
+apktool,filter,domain,https://apktool.org,See category definitions
+elixir,filter,platform,https://elixir-lang.org/,See category definitions
+prek,filter,rust,https://prek.j178.dev/,See category definitions
+ncdu,paired,compare,https://github.com/bootandy/dust,Disk usage reporting already covered.
+ghidra,filter,domain,https://github.com/NationalSecurityAgency/ghidra,See category definitions
+sqlcmd,filter,service,https://github.com/microsoft/go-sqlcmd,See category definitions
+nasm,filter,platform,https://www.nasm.us/,See category definitions
+git-crypt,filter,domain,https://www.agwa.name/projects/git-crypt/,See category definitions
+tealdeer,filter,rust,https://tealdeer-rs.github.io/tealdeer/,See category definitions
+nghttp2,filter,library,https://nghttp2.org/,See category definitions
+httpd,filter,server,https://httpd.apache.org/,See category definitions
+terminal-notifier,filter,apple,https://github.com/julienXX/terminal-notifier,See category definitions
+sonic,filter,niche,https://github.com/valeriansaliou/sonic,See category definitions
+espeak-ng,filter,media,https://github.com/espeak-ng/espeak-ng,See category definitions
+bbrew,filter,interactive,https://bold-brew.com,See category definitions
+netpbm,filter,library,https://netpbm.sourceforge.net/,See category definitions
+libksba,filter,library,https://www.gnupg.org/related_software/libksba/,See category definitions
+crane,filter,service,https://github.com/google/go-containerregistry,See category definitions
+giflib,filter,library,https://giflib.sourceforge.net/,See category definitions
+mingw-w64,filter,platform,https://sourceforge.net/projects/mingw-w64/,See category definitions
+gum,paired,hold,https://crates.io/crates/rust-gum,Library lead only. No reason to recreate a prompt suite yet.
+beads,filter,interactive,https://github.com/gastownhall/beads,See category definitions
+fresh-editor,filter,rust,https://sinelaw.github.io/fresh/,See category definitions
+fswatch,paired,compare,https://github.com/watchexec/watchexec,Command-on-change already covered.
+dysk,filter,rust,https://dystroy.org/dysk/,See category definitions
+fvm,filter,ecosystem,https://fvm.app,See category definitions
+restic,paired,compare,https://github.com/rustic-rs/rustic,Existing Rust backup tool.
+plantuml,paired,compare,https://crates.io/crates/plantuml-little,Existing renderer for a subset.
+docker-credential-helper-ecr,filter,domain,https://github.com/awslabs/amazon-ecr-credential-helper,See category definitions
+openvino,filter,library,https://docs.openvino.ai,See category definitions
+grafana-alloy,filter,service,https://grafana.com/oss/alloy-opentelemetry-collector/,See category definitions
+mactop,filter,apple,https://github.com/metaspartan/mactop,See category definitions
+libzip,filter,library,https://libzip.org/,See category definitions
+openexr,filter,library,https://www.openexr.com/,See category definitions
+tor,filter,domain,https://www.torproject.org/,See category definitions
+flex,filter,ecosystem,https://github.com/westes/flex,See category definitions
+bc,filter,niche,https://www.gnu.org/software/bc/,See category definitions
+cycode,filter,domain,https://github.com/cycodehq/cycode-cli,See category definitions
+potrace,filter,media,https://potrace.sourceforge.net/,See category definitions
+hdf5,filter,library,https://www.hdfgroup.org/solutions/hdf5/,See category definitions
+mycli,filter,service,https://www.mycli.net/,See category definitions
+swift-sh,filter,apple,https://github.com/mxcl/swift-sh,See category definitions
+buf,paired,hold,https://github.com/helsing-ai/buffrs,Separate registry compatibility from protobuf dependency management.
+betterleaks,filter,domain,https://betterleaks.com,See category definitions
+r,filter,platform,https://www.r-project.org/,See category definitions
+jenv,filter,ecosystem,https://github.com/jenv/jenv,See category definitions
+libarchive,filter,library,https://www.libarchive.org,See category definitions
+grep,paired,compare,https://github.com/BurntSushi/ripgrep,Common recursive search already covered.
+pigz,paired,compare,https://github.com/sstadick/crabz,Parallel compression already available.
+ipython,filter,interactive,https://ipython.org/,See category definitions
+stripe-cli,filter,service,https://docs.stripe.com/stripe-cli,See category definitions
+pcre2,filter,library,https://www.pcre.org/,See category definitions
+emacs,filter,interactive,https://www.gnu.org/software/emacs/,See category definitions
+gitlab-runner,filter,service,https://gitlab.com/gitlab-org/gitlab-runner,See category definitions
+ty,filter,rust,https://docs.astral.sh/ty/,See category definitions
+dnsmasq,filter,server,https://thekelleys.org.uk/dnsmasq/doc.html,See category definitions
+libgit2,filter,library,https://libgit2.org/,See category definitions
+difftastic,filter,rust,https://difftastic.wilfred.me.uk/,See category definitions
+sox,filter,media,https://sox.sourceforge.net/,See category definitions
+gambit-scheme,filter,niche,https://gambitscheme.org/,See category definitions
+sshuttle,filter,niche,https://github.com/sshuttle/sshuttle,See category definitions
+circleci,filter,service,https://cli.circleci.com,See category definitions
+aws-cdk,filter,service,https://github.com/aws/aws-cdk,See category definitions
+overmind,paired,hold,https://github.com/DarthSim/overmind,Persistent Procfile supervision and finite job cancellation have different requirements.
+luarocks,filter,ecosystem,https://luarocks.org/,See category definitions
+chafa,filter,media,https://hpjansson.org/chafa/,See category definitions
+carapace,filter,niche,https://carapace.sh,See category definitions
+openjpeg,filter,library,https://www.openjpeg.org/,See category definitions
+macmon,filter,apple,https://github.com/vladkens/macmon,See category definitions
+stow,paired,compare,https://github.com/SuperCuber/dotter,Already a Rust dotfile workflow.
+libraw,filter,library,https://www.libraw.org/,See category definitions
+croc,filter,niche,https://github.com/schollz/croc,See category definitions
+erlang,filter,platform,https://www.erlang.org/,See category definitions
+tfsec,filter,domain,https://aquasecurity.github.io/tfsec/latest/,See category definitions
+ykman,filter,domain,https://developers.yubico.com/yubikey-manager/,See category definitions
+zbar,filter,media,https://linuxtv.org/downloads/zbar/,See category definitions
+libfido2,filter,library,https://developers.yubico.com/libfido2/,See category definitions
+testdisk,filter,domain,https://www.cgsecurity.org/wiki/TestDisk,See category definitions
+swig,filter,ecosystem,https://www.swig.org/,See category definitions
+goreleaser,paired,hold,https://github.com/mre/cargo-deliver,Existing Cargo integration calls GoReleaser. Publishing integrations would dominate.
+asc,filter,apple,https://asccli.sh,See category definitions
+openclaw-cli,filter,interactive,https://openclaw.ai/,See category definitions
+black,paired,compare,https://docs.astral.sh/ruff/formatter/,Existing Python formatter.
+cowsay,filter,niche,https://cowsay.diamonds,See category definitions
+libgcrypt,filter,library,https://gnupg.org/related_software/libgcrypt/,See category definitions
+jpeg-turbo,filter,library,https://www.libjpeg-turbo.org/,See category definitions
+cloud-sql-proxy,filter,service,https://github.com/GoogleCloudPlatform/cloud-sql-proxy,See category definitions
+resvg,filter,rust,https://github.com/linebender/resvg,See category definitions
+lua-language-server,filter,server,https://luals.github.io,See category definitions
+apache-arrow,filter,library,https://arrow.apache.org/,See category definitions
+mbedtls,filter,library,https://www.trustedfirmware.org/projects/mbed-tls/,See category definitions
+mosquitto,filter,server,https://mosquitto.org/,See category definitions
+kotlin,filter,platform,https://kotlinlang.org/,See category definitions
+clamav,filter,domain,https://www.clamav.net/,See category definitions
+ideviceinstaller,filter,niche,https://libimobiledevice.org/,See category definitions
+swift-protobuf,filter,library,https://github.com/apple/swift-protobuf,See category definitions
+gtk+3,filter,library,https://gtk.org/,See category definitions
+eksctl,filter,service,https://eksctl.io,See category definitions
+pixi,filter,rust,https://pixi.sh,See category definitions
+httrack,filter,niche,https://www.httrack.com/,See category definitions
+handbrake,filter,media,https://handbrake.fr/,See category definitions
+doxygen,paired,hold,https://github.com/docleaf-labs/docleaf,Check consuming existing XML before building another frontend.
+leptonica,filter,library,http://www.leptonica.org/,See category definitions
+gnuplot,filter,media,http://www.gnuplot.info/,See category definitions
+arduino-cli,filter,niche,https://arduino.github.io/arduino-cli/latest/,See category definitions
+trash-cli,paired,compare,https://crates.io/crates/rtrash,Existing implementation. Check list latency before replacing it.
+gdb,filter,niche,https://www.gnu.org/software/gdb/,See category definitions
+istioctl,filter,service,https://istio.io/,See category definitions
+hyperfine,filter,rust,https://github.com/sharkdp/hyperfine,See category definitions
+hcloud,filter,service,https://github.com/hetznercloud/cli,See category definitions
+radare2,filter,domain,https://radare.org,See category definitions
+krb5,filter,library,https://web.mit.edu/kerberos/,See category definitions
+e2fsprogs,filter,niche,https://e2fsprogs.sourceforge.net/,See category definitions
+gopls,filter,server,https://github.com/golang/tools/tree/master/gopls,See category definitions
+mailpit,filter,server,https://mailpit.axllent.org/,See category definitions
+putty,filter,niche,https://putty.software/,See category definitions
+libxslt,filter,library,http://xmlsoft.org/XSLT/,See category definitions
+helix,filter,rust,https://helix-editor.com,See category definitions
+renovate,filter,ecosystem,https://github.com/renovatebot/renovate,See category definitions
+nim,filter,platform,https://nim-lang.org/,See category definitions
+duti,filter,apple,https://github.com/moretension/duti/,See category definitions
+pinentry-mac,filter,apple,https://github.com/GPGTools/pinentry,See category definitions
+shared-mime-info,filter,library,https://wiki.freedesktop.org/www/Software/shared-mime-info,See category definitions
+cppcheck,filter,ecosystem,https://sourceforge.net/projects/cppcheck/,See category definitions
+kubeseal,filter,domain,https://github.com/bitnami/sealed-secrets,See category definitions
+periphery,filter,apple,https://github.com/peripheryapp/periphery,See category definitions
+mkvtoolnix,filter,media,https://mkvtoolnix.download/,See category definitions
+weasyprint,filter,media,https://www.courtbouillon.org/weasyprint,See category definitions
+rabbitmq,filter,server,https://www.rabbitmq.com,See category definitions
+open-mpi,filter,library,https://www.open-mpi.org/,See category definitions
+fluid-synth,filter,media,https://www.fluidsynth.org,See category definitions
+ant,filter,ecosystem,https://ant.apache.org/,See category definitions
+esphome,filter,niche,https://esphome.io/,See category definitions
+the_silver_searcher,paired,compare,https://github.com/BurntSushi/ripgrep,Common recursive search already covered.
+fabric-ai,filter,interactive,https://github.com/danielmiessler/fabric,See category definitions
+gpgme,filter,library,https://www.gnupg.org/related_software/gpgme/,See category definitions
+displayplacer,filter,apple,https://github.com/jakehilborn/displayplacer,See category definitions
+blueutil,filter,apple,https://github.com/toy/blueutil,See category definitions
+hashcat,filter,domain,https://hashcat.net/hashcat/,See category definitions
+iproute2mac,filter,apple,https://github.com/brona/iproute2mac,See category definitions
+sqlmap,filter,domain,https://sqlmap.org,See category definitions
+talosctl,filter,service,https://www.talos.dev/,See category definitions
+upx,filter,niche,https://upx.github.io/,See category definitions
+kcov,paired,upstream,https://github.com/SimonKagstrom/kcov/issues/506,Measure child instrumentation separately before attributing cost to language.
+llm,filter,interactive,https://llm.datasette.io/,See category definitions
+mono,filter,platform,https://www.mono-project.com/,See category definitions
+librist,filter,library,https://code.videolan.org/rist/,See category definitions
+markdownlint-cli,paired,compare,https://github.com/rvben/rumdl,Existing Markdown linter and formatter.
+findutils,paired,compare,https://github.com/uutils/findutils,Existing compatibility effort.

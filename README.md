@@ -2,7 +2,7 @@
 
 Rust Lab explores command-line tools developers reach for during everyday work. We start with a repeated task, reproduce the friction with existing tools and measure whether a small Rust program would improve the workflow.
 
-See the [CLI opportunity survey](research/R003/README.md), [30 ranked investigations](research/R003/ranking.md) and [task queue](TASKS.md). No standalone rewrite has been selected.
+See the [completed screening and parallel execution tests](research/R003/extended/README.md), [CLI opportunity survey](research/R003/README.md), [30 ranked investigations](research/R003/ranking.md) and [task queue](TASKS.md). No standalone rewrite has been selected.
 
 ## Quick start
 
