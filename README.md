@@ -19,6 +19,8 @@ git push
 
 Run initialization in the new repository before editing its files. It names the crate and optional Cursor environment and removes these template instructions. Use a lowercase name beginning with a letter, with digits, underscores and hyphens allowed. Repeating the same name leaves files alone. Requires Bash, Python 3 and Cargo.
 
+Template maintainers can run `python3 scripts/check-template.py` before publishing changes. It initializes temporary copies with and without Cursor configuration and runs the starter offline.
+
 <!-- project-readme -->
 ## Development
 
@@ -50,10 +52,10 @@ It installs system tools, prepares the pinned Rust toolchain, fetches locked dep
 
 No startup service is required. Keep secrets and network settings in each platform's environment settings. After a toolchain or dependency change, rerun setup if the environment reuses cached files. For offline work, verify the cache with `cargo build --offline --locked`.
 
-[AGENTS.md](AGENTS.md) and [project skills](.agents/skills/) are shared. The `.cursor/` directory contains only Cursor integration files. It can be removed from a Codex-only project, even before initialization.
+[AGENTS.md](AGENTS.md) and [project skills](.agents/skills/) are shared. Codex Cloud setup uses the install command above and requires no repository-level `.codex/` directory. The `.cursor/` directory contains only Cursor integration files. It can be removed from a Codex-only project, even before initialization.
 
 ## Optional migration tooling
 
-With Node.js 18+ and npm available, setup installs rust-anything 6.4.0 if missing. Set `RUST_ANYTHING=0` to skip or `RUST_ANYTHING=1` to require it. If installed under the user prefix, include `$HOME/.local/bin` in PATH. Check with `rust-anything --version`.
+With Node.js 18+ and npm available, setup attempts to install rust-anything 6.4.0 if missing. By default, a missing or incompatible migration tool produces a warning and the Rust build continues. Set `RUST_ANYTHING=0` to skip or `RUST_ANYTHING=1` to require it. If installed under the user prefix, include `$HOME/.local/bin` in PATH. Check with `rust-anything --version`.
 
 The [workflow](.agents/skills/rust-anything/SKILL.md) is from [v6.4.0](https://github.com/erkamyaman/rust-anything/tree/v6.4.0/skills/rust-anything) under the [upstream MIT license](.agents/skills/rust-anything/LICENSE). The Cursor MCP entry in `.cursor/mcp.json` is for compatible clients. Hosted MCP availability requires an actual agent tool call. Use the CLI when needed.

@@ -120,29 +120,29 @@ ensure_rust_anything() {
   local version
   if ! need_cmd rust-anything; then
     if ! need_cmd node || ! need_cmd npm || ! node -e 'process.exit(Number(process.versions.node.split(".")[0]) < 18 ? 1 : 0)'; then
-      warn "Skipping rust-anything (requires Node.js 18+ and npm)"
-      return
+      warn "rust-anything requires Node.js 18+ and npm"
+      return 1
     fi
     local prefix
-    prefix="$(npm prefix -g)"
+    prefix="$(npm prefix -g)" || return 1
     if [[ -w "$prefix" && -w "$prefix/lib/node_modules" ]]; then
-      npm install --global rust-anything@6.4.0
+      npm install --global rust-anything@6.4.0 || return 1
     else
-      npm install --global --prefix "$HOME/.local" rust-anything@6.4.0
+      npm install --global --prefix "$HOME/.local" rust-anything@6.4.0 || return 1
     fi
   fi
-  version="$(rust-anything --version)"
+  version="$(rust-anything --version)" || return 1
   log "$version"
-  [[ "$version" =~ (^|[[:space:]])v?6[.]4[.]0$ ]] || die "Expected rust-anything 6.4.0. Check PATH."
+  [[ "$version" =~ (^|[[:space:]])v?6[.]4[.]0$ ]]
 }
 
 export PATH="$HOME/.local/bin:$PATH"
 install_system_packages
 ensure_rust_toolchain
 case "${RUST_ANYTHING:-auto}" in
-  auto) ensure_rust_anything ;;
+  auto) ensure_rust_anything || warn "rust-anything 6.4.0 unavailable. Continuing without migration tools." ;;
   0) ;;
-  1) ensure_rust_anything; need_cmd rust-anything || die "rust-anything is required" ;;
+  1) ensure_rust_anything || die "rust-anything 6.4.0 is required. Check npm and PATH." ;;
   *) die "RUST_ANYTHING must be auto, 0 or 1" ;;
 esac
 cargo fetch --locked
