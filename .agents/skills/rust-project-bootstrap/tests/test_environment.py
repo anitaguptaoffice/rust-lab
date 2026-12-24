@@ -4,7 +4,7 @@ from pathlib import Path
 import runpy
 import unittest
 
-ensure = runpy.run_path(str(Path(__file__).with_name("cursor-environment.py")))["ensure"]
+ensure = runpy.run_path(str(Path(__file__).resolve().parents[1] / "scripts/cursor-environment.py"))["ensure"]
 repo = "example/demo"
 url = f"https://github.com/{repo}"
 item = {"owner": "personal", "name": "demo", "repos": [{"url": url}],

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Idempotent Ubuntu/Debian bootstrap for Rust cloud development.
+# Prepare a local worktree or a disposable Ubuntu/Debian cloud machine.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -136,14 +136,36 @@ ensure_rust_anything() {
   [[ "$version" =~ (^|[[:space:]])v?6[.]4[.]0$ ]]
 }
 
-export PATH="$HOME/.local/bin:$PATH"
-install_system_packages
-ensure_rust_toolchain
-case "${RUST_ANYTHING:-auto}" in
-  auto) ensure_rust_anything || warn "rust-anything 6.4.0 unavailable. Continuing without migration tools." ;;
-  0) ;;
-  1) ensure_rust_anything || die "rust-anything 6.4.0 is required. Check npm and PATH." ;;
-  *) die "RUST_ANYTHING must be auto, 0 or 1" ;;
+setup_local() {
+  local version
+  version="$(sed -n 's/^channel = "\([^"]*\)"/\1/p' rust-toolchain.toml)"
+  [[ -n "$version" ]] || die "Expected a pinned Rust version in rust-toolchain.toml"
+  if need_cmd rustup; then
+    # Rustup reads rust-toolchain.toml and prepares missing components.
+    rustup show
+  fi
+  need_cmd rustc && need_cmd cargo || die "Install rustup from https://rustup.rs and rerun local setup."
+  [[ "$(rustc --version)" == "rustc $version "* ]] || die "Expected Rust $version. Check PATH and rustup overrides."
+  cargo fmt --version
+  cargo clippy --version
+}
+
+setup_cloud() {
+  export PATH="$HOME/.local/bin:$PATH"
+  install_system_packages
+  ensure_rust_toolchain
+  case "${RUST_ANYTHING:-auto}" in
+    auto) ensure_rust_anything || warn "rust-anything 6.4.0 unavailable. Continuing without migration tools." ;;
+    0) ;;
+    1) ensure_rust_anything || die "rust-anything 6.4.0 is required. Check npm and PATH." ;;
+    *) die "RUST_ANYTHING must be auto, 0 or 1" ;;
+  esac
+}
+
+case "$#:${1:-}" in
+  1:--local) setup_local ;;
+  0:) setup_cloud ;;
+  *) die "Usage: ./scripts/setup-env.sh [--local]" ;;
 esac
 cargo fetch --locked
 cargo build --locked --workspace

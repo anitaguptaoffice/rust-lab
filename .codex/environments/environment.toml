@@ -1,0 +1,15 @@
+version = 1
+name = "Rust CLI"
+
+[setup]
+script = "./scripts/setup-env.sh --local"
+
+[[actions]]
+name = "Check"
+icon = "test"
+command = "./scripts/check.sh"
+
+[[actions]]
+name = "Run"
+icon = "run"
+command = "cargo run --locked"
