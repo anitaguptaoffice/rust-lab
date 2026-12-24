@@ -21,7 +21,9 @@ manifest = Path("Cargo.toml")
 lock = Path("Cargo.lock")
 config = Path(".cursor/environment.json")
 readme = Path("README.md")
-files = [manifest, lock, config, readme]
+files = [manifest, lock, readme]
+if config.exists() or config.is_symlink():
+    files.append(config)
 if any(p.is_symlink() for p in files):
     sys.exit("Expected regular template files")
 original = {p: p.read_text() for p in files}
@@ -29,13 +31,19 @@ if f'name = "{name}"' in original[manifest].splitlines():
     print(f"{name} already initialized")
     sys.exit()
 marker = "<!-- project-readme -->\n"
-if any(original[p].count(f'"{old}"') != 1 for p in (manifest, lock, config)):
+if any(original[p].count(f'"{old}"') != 1 for p in (manifest, lock)):
     sys.exit("Expected a fresh template. No files changed.")
 if marker not in original[readme] or not original[readme].startswith("# Rust CLI template\n"):
     sys.exit("README.md has changed. No files changed.")
 updated = {p: original[p].replace(f'"{old}"', f'"{name}"') for p in files}
 updated[readme] = f"# {name}\n\n" + original[readme].split(marker, 1)[1]
-assert json.loads(updated[config])["name"] == name
+if config in original:
+    cursor = json.loads(original[config])
+    if cursor.get("name") == old:
+        cursor["name"] = name
+        updated[config] = json.dumps(cursor, indent=2, ensure_ascii=False) + "\n"
+    else:
+        updated[config] = original[config]
 # Validate with Cargo before updating the checkout. Keep the lockfile intact.
 with tempfile.TemporaryDirectory() as tmp:
     root = Path(tmp) / "probe"
@@ -48,6 +56,7 @@ with tempfile.TemporaryDirectory() as tmp:
     subprocess.run(["cargo", "metadata", "--locked", "--offline", "--format-version", "1",
                     "--manifest-path", str(root / manifest)], stdout=subprocess.DEVNULL, check=True)
 for p in files:
-    p.write_text(updated[p])
+    if updated[p] != original[p]:
+        p.write_text(updated[p])
 print(f"Initialized {name}")
 PY

@@ -11,12 +11,13 @@ gh repo create my-tool --template anitaguptaoffice/rust-lab --private --clone
 cd my-tool
 ./scripts/init-project.sh my-tool
 ./scripts/check.sh
-git add Cargo.toml Cargo.lock .cursor/environment.json README.md
+git add Cargo.toml Cargo.lock README.md
+if test -f .cursor/environment.json; then git add .cursor/environment.json; fi
 git commit -m "Initialize my-tool"
 git push
 ```
 
-Run initialization in the new repository before editing its files. It names the crate and cloud configuration and removes these template instructions. Use a lowercase name beginning with a letter, with digits, underscores and hyphens allowed. Repeating the same name leaves files alone. Requires Bash, Python 3 and Cargo.
+Run initialization in the new repository before editing its files. It names the crate and optional Cursor environment and removes these template instructions. Use a lowercase name beginning with a letter, with digits, underscores and hyphens allowed. Repeating the same name leaves files alone. Requires Bash, Python 3 and Cargo.
 
 <!-- project-readme -->
 ## Development
@@ -31,14 +32,28 @@ cargo run --locked
 
 The check script runs formatting checks, Clippy and tests. Commit Cargo.lock with dependency changes. Publishing is disabled by default.
 
-## Cursor Cloud Agents
+## Cloud setup
 
-Create a Personal Ubuntu environment for this repository after the initialization commit reaches its default branch. Select this repository's [environment file](.cursor/environment.json) as the configuration source. The install command runs [setup-env.sh](scripts/setup-env.sh) from the repository root. Verify a fresh agent with the commands above. Configure project secrets in the dashboard only when needed.
+Use the same [install script](scripts/setup-env.sh) on disposable Ubuntu or Debian development machines. Run it from the new repository after pushing the initialization commit to its default branch.
 
-Setup targets disposable Ubuntu or Debian development machines with root or passwordless sudo. It installs system tools, uses rustup and builds locked dependencies. Local machines with the required Rust components can skip setup.
+```sh
+./scripts/setup-env.sh
+```
+
+It installs system tools, prepares the pinned Rust toolchain, fetches locked dependencies and builds the workspace. It needs network access during setup and root or passwordless sudo to install missing system packages. Skip installation on machines that already meet the requirements.
+
+| Platform | Configuration |
+| --- | --- |
+| [OpenAI Codex Cloud](https://learn.chatgpt.com/docs/environments/cloud-environments) | Select the new repository in Create environment. Ask Codex to run the command above at the repository root during installation. Verify the development commands in a fresh task and publish the environment for reuse. |
+| [Cursor Cloud Agents](https://docs.grok.com/build/agents-window/cloud-agent/configuration-in-code) | Select the repository's `.cursor/environment.json` as the environment configuration. It runs the same install command. |
+| Other Linux runners | Run the install command once, then run the development checks whenever the code changes. |
+
+No startup service is required. Keep secrets and network settings in each platform's environment settings. After a toolchain or dependency change, rerun setup if the environment reuses cached files. For offline work, verify the cache with `cargo build --offline --locked`.
+
+[AGENTS.md](AGENTS.md) and [project skills](.agents/skills/) are shared. The `.cursor/` directory contains only Cursor integration files. It can be removed from a Codex-only project, even before initialization.
 
 ## Optional migration tooling
 
 With Node.js 18+ and npm available, setup installs rust-anything 6.4.0 if missing. Set `RUST_ANYTHING=0` to skip or `RUST_ANYTHING=1` to require it. If installed under the user prefix, include `$HOME/.local/bin` in PATH. Check with `rust-anything --version`.
 
-The [workflow](.cursor/skills/rust-anything/SKILL.md) is from [v6.4.0](https://github.com/erkamyaman/rust-anything/tree/v6.4.0/skills/rust-anything) under the [upstream MIT license](.cursor/skills/rust-anything/LICENSE). The [project MCP entry](.cursor/mcp.json) is for compatible clients. Hosted MCP availability requires an actual agent tool call. Use the CLI when needed.
+The [workflow](.agents/skills/rust-anything/SKILL.md) is from [v6.4.0](https://github.com/erkamyaman/rust-anything/tree/v6.4.0/skills/rust-anything) under the [upstream MIT license](.agents/skills/rust-anything/LICENSE). The Cursor MCP entry in `.cursor/mcp.json` is for compatible clients. Hosted MCP availability requires an actual agent tool call. Use the CLI when needed.
