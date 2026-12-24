@@ -1,4 +1,10 @@
-# Candidate checklist
+# Selecting everyday developer CLIs
+
+Prioritize frequent shell, build, test and local development tasks. Look for evidence of repeated manual steps, incorrect results or wasted work. Package installs and repository stars alone cannot establish frequency.
+
+Compare a standard shell command, the closest Rust tool and a practical workaround. Measure user-visible outcomes such as wrong results, commands repeated, time to diagnose or setup required. Include at least one input where the simple solution wins. Prefer a small upstream change when it solves the same problem.
+
+## Candidate checklist
 
 1. Identify actual users and workflows. Cite package dependencies, installation data or public CI consumers and state what each metric measures.
 2. Link a concrete issue or reproducible example. Separate measured costs from suspected causes.

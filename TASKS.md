@@ -1,5 +1,19 @@
 # Task queue
 
+<a id="r002"></a>
+## R002 · Everyday developer CLI workflows · Ready
+
+Start with [resuming parallel work after inputs change](research/cli-shortlist.md). Work on branch `research/R002`. Read the [selection criteria](research/README.md).
+
+1. Find two independent public examples of the workflow. Record what people actually repeat and what fails.
+2. Run the shortlist experiment with pinned tool versions in a temporary directory. Commit a reproducible harness under `benchmarks/R002/`. Record unsupported modes and unavailable tools separately.
+3. Report actual and expected job IDs, redundant runs, incorrect skips, setup steps and limitations in `research/R002.md`. Include the simplest existing solution.
+4. Recommend using an existing tool, contributing upstream or building a small Rust prototype. If the first idea fails the selection criteria, assess the next idea before proposing a prototype. Update this entry and stop at review.
+
+## Earlier research
+
+The following tasks track the original system-tool investigation. Keep P001 on hold. No follow-up benchmarks for genhtml or diffoscope are queued.
+
 ## R001 · Find a viable Rust rewrite · Done
 
 Compare mandb, LCOV genhtml and diffoscope. These are leads only. Follow the [research checklist](research/README.md) for each candidate.

@@ -1,6 +1,8 @@
 # Rust Lab
 
-A workspace for testing whether existing command-line tools would benefit from a compatible Rust implementation. Start with the [task queue](TASKS.md). No rewrite has been selected yet.
+Rust Lab explores command-line tools developers reach for during everyday work. We start with a repeated task, reproduce the friction with existing tools and measure whether a small Rust program would improve the workflow.
+
+Start with [R002 in the task queue](TASKS.md#r002). The [shortlist](research/cli-shortlist.md) covers resumable batch commands, executable resolution and local development ports. These are research questions, not implemented commands.
 
 ## Quick start
 
