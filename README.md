@@ -2,6 +2,8 @@
 
 Use [this GitHub template](https://github.com/anitaguptaoffice/rust-lab/generate) to create a separate repository for each Rust CLI. The starter compiles before initialization. It does not require a lab workspace, shared snapshot or GitHub Actions.
 
+**Grok Bot** — Start with [BOOTSTRAP.md](BOOTSTRAP.md) to create a project and provision its Personal Cursor environment.
+
 ## Create a project
 
 Choose **Use this template** or run the following with GitHub CLI. Replace `my-tool` with the project name. The example creates a private repository.
@@ -19,7 +21,7 @@ git push
 
 Run initialization in the new repository before editing its files. It names the crate and optional Cursor environment and removes these template instructions. Use a lowercase name beginning with a letter, with digits, underscores and hyphens allowed. Repeating the same name leaves files alone. Requires Bash, Python 3 and Cargo.
 
-Template maintainers can run `python3 scripts/check-template.py` before publishing changes. It initializes temporary copies with and without Cursor configuration and runs the starter offline.
+Template maintainers can run `python3 scripts/check-template.py` before publishing changes. Run `python3 -I scripts/check-environment.py` for offline API simulations. The template check initializes temporary copies with and without Cursor configuration and runs the starter offline.
 
 <!-- project-readme -->
 ## Development
@@ -35,6 +37,8 @@ cargo run --locked
 The check script runs formatting checks, Clippy and tests. Commit Cargo.lock with dependency changes. Publishing is disabled by default.
 
 ## Cloud setup
+
+For Grok Bot provisioning or recovery, follow [BOOTSTRAP.md](BOOTSTRAP.md) from the launcher.
 
 Use the same [install script](scripts/setup-env.sh) on disposable Ubuntu or Debian development machines. Run it from the new repository after pushing the initialization commit to its default branch.
 

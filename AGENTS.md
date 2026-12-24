@@ -1,5 +1,6 @@
 # Working on this Rust project
 
+- For project creation or Cursor environment provisioning, read [BOOTSTRAP.md](BOOTSTRAP.md) first. Run provisioning from the launcher only.
 - Read README.md and check the Git remotes, branch and local changes before editing. Keep the work scoped to the request.
 - In a new copy whose package is still named `rust-starter`, follow the initialization instructions once with the intended package name. Leave the source template itself uninitialized.
 - On a fresh cloud VM, run `./scripts/setup-env.sh` from the repository root during installation. Skip system provisioning for routine tasks on a prepared machine.
